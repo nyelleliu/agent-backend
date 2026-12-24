@@ -10,3 +10,9 @@ chroma_data/
 # Runtime logs (LOG_FILE / uvicorn redirection). Files stay on disk;
 # they are just never tracked.
 logs/
+
+# Test artifacts: pytest isolation dirs (SQLite DBs, logs) and RAG eval
+# outputs. Untracked only; never deletes files on disk.
+test-artifacts/
+.agent-backend-pytest-*/
+.pytest-rag-eval-current/

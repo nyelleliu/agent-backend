@@ -15,6 +15,7 @@ from app.core.text import is_greeting
 logger = logging.getLogger(__name__)
 
 MAX_TOOL_ARGUMENTS_CHARS = 8_000
+FALLBACK_ANSWER = "Sorry, I couldn't complete this after several tool calls."
 
 
 class InvalidToolHistory(ValueError):
@@ -78,10 +79,7 @@ class AgentLoop:
                 "failed"
                 if (
                     self._is_error_result(result)
-                    or result == (
-                        "Sorry, I couldn't complete this after "
-                        "several tool calls."
-                    )
+                    or result == FALLBACK_ANSWER
                 )
                 else "success"
             )
@@ -163,7 +161,7 @@ class AgentLoop:
         # run. Copy message dictionaries because truncation only rearranges the
         # list, while callers may retain the original history for persistence.
         messages = [dict(message) for message in messages]
-        reply = "Sorry, I couldn't complete this after several tool calls."
+        reply = FALLBACK_ANSWER
         tool_call_count = 0
 
         task_state = None
@@ -251,10 +249,16 @@ class AgentLoop:
             msg = response.choices[0].message
 
             if not msg.tool_calls:
-                if task_state is not None and msg.content:
+                # Providers differ on whether an empty completion is
+                # serialized as None or as an empty string. Treat both as
+                # "no answer" so callers always receive a string, and only
+                # finalize plan answer steps when there is real content.
+                content = msg.content or ""
+
+                if task_state is not None and content:
                     task_state.finalize_answer_steps()
 
-                return msg.content, task_state
+                return content, task_state
 
             try:
                 normalized_tool_calls = self._validated_tool_calls(

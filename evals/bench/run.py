@@ -39,7 +39,7 @@ def cases():
         for i, q in enumerate(questions):
             out.append(EvalCase.from_dict({"name": f"{title}-{i}", "query": q, "role": role_for[perm], "relevant_titles": [title]}))
     for i, (q, role, title) in enumerate(BLOCKED):
-        out.append(EvalCase.from_dict({"name": f"blocked-{i}", "query": q, "role": role, "relevant_titles": [], "forbidden_titles": [title]}))
+        out.append(EvalCase.from_dict({"name": f"blocked-{i}", "query": q, "role": role, "relevant_titles": [], "forbidden_titles": [title], "case_type": "permission_restricted"}))
     return out
 
 

@@ -211,13 +211,15 @@ Compose 将 API 暴露在主机 `8000` 端口，MySQL 与 Redis 仅在 Compose �
 pytest -q
 ```
 
-`.github/workflows/ci.yml` 在 push 和 pull request 时使用 Python 3.13，启动 MySQL 8.4 与 Redis 7，安装 `requirements.txt`，运行 `pytest -q` 和 `python evals/run_rag_eval.py`。这是 CI 工作流定义，不表示当前工作区对应提交已通过 CI。当前 `main` 已包含根目录 pytest `conftest.py`：它在 pytest 收集阶段把应用导入接到临时 SQLite 和离线替身。该隔离由 pytest 配置提供，不会自动应用于独立运行的脚本；运行独立评测时仍需分别检查其调用路径和外部依赖。
+`.github/workflows/ci.yml` 在 push 和 pull request 时使用 Python 3.13，启动 MySQL 8.4 与 Redis 7，安装 `requirements.txt`，运行 `pytest -q` 和带 `--output-dir "$RUNNER_TEMP/rag-eval-${GITHUB_RUN_ID}-${GITHUB_RUN_ATTEMPT}"` 的 `python evals/run_rag_eval.py`（输出目录位于 runner 临时目录、每次运行唯一且事先不存在）。这是 CI 工作流定义，不表示当前工作区对应提交已通过 CI。当前 `main` 已包含根目录 pytest `conftest.py`：它在 pytest 收集阶段把应用导入接到临时 SQLite 和离线替身。该隔离由 pytest 配置提供，不会自动应用于独立运行的脚本；运行独立评测时仍需分别检查其调用路径和外部依赖。
 
-运行 RAG 本地检索评测（使用临时 Chroma collection）：
+运行 RAG 本地检索评测（Chroma 数据与 `comparison.json` 报告写入指定输出目录）：
 
 ```bash
-python evals/run_rag_eval.py
+python evals/run_rag_eval.py --output-dir /path/outside/repo/rag-eval-run1
 ```
+
+`--output-dir` 为必填参数，且脚本有安全限制：输出目录必须位于仓库之外、执行前必须不存在，也不要用已有重要目录作为输出路径（脚本会拒绝复用已存在的目录，报告写入该目录下的 `comparison.json`，默认 Chroma 数据写入其下的 `chroma` 子目录）。CI 使用 `$RUNNER_TEMP/rag-eval-${GITHUB_RUN_ID}-${GITHUB_RUN_ATTEMPT}` 作为输出目录。
 
 该评测不调用生成式 LLM，默认使用启发式重排；Chroma 的默认 embedding function 依赖的模型是否需要首次下载，取决于本机缓存和安装版本，不能仅凭脚本本身保证完全离线。
 
