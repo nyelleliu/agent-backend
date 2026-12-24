@@ -1,0 +1,60 @@
+{
+  "mode": "live_ab_answer_capture_only",
+  "split": "calibration",
+  "selected_cases": 11,
+  "status": "complete",
+  "model": "deepseek-chat",
+  "prompt_difference": "only rule 2 in CHAT_SYSTEM_PROMPT",
+  "dataset_cases": 22,
+  "sessions_expected": 22,
+  "sessions_recorded": 22,
+  "split_summaries": {
+    "calibration": {
+      "cases_per_variant": 11,
+      "completed": {
+        "A": 11,
+        "B": 11
+      },
+      "failed": {
+        "A": [],
+        "B": []
+      },
+      "skipped": {
+        "A": [],
+        "B": []
+      }
+    }
+  },
+  "model_calls": {
+    "used": 69,
+    "max_model_calls": 200,
+    "by_stage": {
+      "auth_preflight": 1,
+      "planner": 22,
+      "agent_loop": 46
+    },
+    "sdk_max_retries": 0,
+    "retry_count": 0,
+    "responses_with_usage": 69,
+    "responses_without_usage": 0,
+    "token_usage_totals": {
+      "prompt_tokens": 54845,
+      "completion_tokens": 5682,
+      "total_tokens": 60527
+    }
+  },
+  "embedding_cache": "C:\\Users\\lenovo\\.cache\\chroma\\onnx_models\\all-MiniLM-L6-v2",
+  "answer_binding": {
+    "path": "answers.jsonl",
+    "sha256": "81f9296b3137dbf8db695eca286b05767edb72482bef5d13366bbb63fd0ac47d",
+    "expected_rows": 22,
+    "captured_rows": 22,
+    "status": "captured"
+  },
+  "output_files": [
+    "answers.jsonl",
+    "calls.jsonl",
+    "summary.json"
+  ],
+  "human_scoring": "not performed; answers require the existing human-review score format"
+}
