@@ -1,0 +1,40 @@
+<!doctype html>
+<html lang="zh-CN"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>企业知识助手</title>
+<style>
+:root{color-scheme:light dark;--bg:#f3f5f4;--card:#fff;--ink:#17231f;--line:#cbd5d0;--accent:#17634c}
+@media(prefers-color-scheme:dark){:root{--bg:#111715;--card:#1a2320;--ink:#e6eeea;--line:#35443e;--accent:#58c4a0}}
+body{margin:0 auto;max-width:720px;padding:16px;background:var(--bg);color:var(--ink);font:16px/1.7 "Noto Sans SC",system-ui,sans-serif}
+input,button{font:inherit;padding:8px 12px;border:1px solid var(--line);border-radius:6px;background:var(--card);color:var(--ink)}
+button{border-color:var(--accent);color:var(--accent);cursor:pointer}
+.row{display:flex;gap:8px;flex-wrap:wrap}#msg{flex:1}
+#log p{white-space:pre-wrap;background:var(--card);border:1px solid var(--line);border-radius:8px;padding:10px 14px}
+#log p.me{border-color:var(--accent)}
+</style>
+<h1>企业知识助手</h1>
+<div class="row"><input id="user" placeholder="用户名"><input id="pass" type="password" placeholder="密码（至少8位）"><button onclick="auth('register')">注册</button><button onclick="auth('login')">登录</button></div>
+<p id="status">请先登录。</p>
+<div id="log"></div>
+<div class="row"><input id="msg" placeholder="例如：去东京出差住宿上限是多少" onkeydown="if(event.key==='Enter'&&!event.isComposing)send()"><button onclick="send()">发送</button></div>
+<script>
+let token="";const $=id=>document.getElementById(id);
+async function post(url,body){
+  const r=await fetch(url,{method:"POST",headers:{"Content-Type":"application/json",...(token&&{Authorization:"Bearer "+token})},body:JSON.stringify(body)});
+  const d=await r.json().catch(()=>({}));
+  if(!r.ok)throw new Error(typeof d.detail==="string"?d.detail:"请求失败 "+r.status);
+  return d;
+}
+function add(text,cls){const p=document.createElement("p");p.textContent=text;p.className=cls||"";$("log").append(p);return p}
+async function auth(kind){
+  try{const d=await post("/"+kind,{username:$("user").value,password:$("pass").value});
+    if(kind==="login")token=d.access_token;
+    $("status").textContent=kind==="login"?"已登录，可以提问。":"注册成功，请登录。";
+  }catch(e){$("status").textContent=e.message}
+}
+async function send(){
+  const q=$("msg").value.trim();if(!q)return;$("msg").value="";add(q,"me");const p=add("处理中…");const t=performance.now();
+  try{const d=await post("/chat",{message:q,include_plan:true});
+    p.textContent=(d.reply||JSON.stringify(d))+"\n\n耗时 "+((performance.now()-t)/1000).toFixed(1)+" 秒";
+  }catch(e){p.textContent=e.message}
+}
+</script></html>
