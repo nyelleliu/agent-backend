@@ -61,4 +61,4 @@ jobs:
         run: pytest -q
 
       - name: Run RAG evaluation
-        run: python evals/run_rag_eval.py
+        run: python evals/run_rag_eval.py --output-dir "$RUNNER_TEMP/rag-eval-${GITHUB_RUN_ID}-${GITHUB_RUN_ATTEMPT}"

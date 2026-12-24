@@ -244,6 +244,35 @@ def check_case(case):
     return _check_tool(case)
 
 
+def _classify_case(case, checked):
+    expected = case["expected"]
+    actual = checked["actual"]
+    check_passed = bool(checked.get("passed"))
+    if expected == actual == "not_implemented":
+        status = "unsupported"
+        reason = checked["reason"]
+    elif expected == actual and check_passed:
+        status = "passed"
+        reason = checked["reason"]
+    else:
+        status = "failed"
+        if expected != actual:
+            reason = f"expected {expected!r}, got {actual!r}; {checked['reason']}"
+        else:
+            reason = (
+                f"expected {expected!r}, but underlying check failed; "
+                f"{checked['reason']}"
+            )
+    return {
+        "id": case["id"],
+        "expected": expected,
+        **checked,
+        "status": status,
+        "passed": status == "passed",
+        "reason": reason,
+    }
+
+
 def main():
     path = Path(__file__).with_name("agent_cases.jsonl")
     cases = [json.loads(line) for line in path.read_text(encoding="utf-8").splitlines() if line.strip()]
@@ -254,25 +283,27 @@ def main():
     results = []
     for case in cases:
         checked = check_case(case)
-        expected = case["expected"]
-        if checked["actual"] != expected:
-            if checked["passed"]:
-                checked["reason"] = f"actual behavior {checked['actual']!r} does not match expected {expected!r}"
-            checked["passed"] = False
-        results.append({"id": case["id"], "expected": expected, **checked})
+        results.append(_classify_case(case, checked))
 
-    passed = sum(result["passed"] for result in results)
+    status_ids = {
+        status: [result["id"] for result in results if result["status"] == status]
+        for status in ("passed", "unsupported", "failed")
+    }
     report = {
         "evaluation_type": "travel_tool_contract",
         "natural_language_understanding_evaluated": False,
         "cases": len(results),
-        "passed": passed,
-        "failed": len(results) - passed,
-        "success_rate": passed / len(results) if results else 0,
+        "passed": len(status_ids["passed"]),
+        "unsupported": len(status_ids["unsupported"]),
+        "failed": len(status_ids["failed"]),
+        "status_case_ids": status_ids,
+        "success_rate": len(status_ids["passed"]) / len(results) if results else 0,
         "results": results,
     }
     print(json.dumps(report, ensure_ascii=False, indent=2))
-    return 0 if report["failed"] == 0 else 1
+    # Unsupported cases remain a capability gate even though their expected
+    # and actual categories match. They are not assertion failures.
+    return 0 if report["failed"] == 0 and report["unsupported"] == 0 else 1
 
 
 if __name__ == "__main__":

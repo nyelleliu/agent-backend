@@ -1,8 +1,9 @@
-{"name": "employee-travel", "query": "差旅住宿费一天多少钱", "role": "employee", "relevant_titles": ["差旅报销标准"]}
-{"name": "finance-travel", "query": "出差住宿标准是多少", "role": "finance", "relevant_titles": ["差旅报销标准"]}
-{"name": "employee-leave", "query": "年假有几天怎么请假", "role": "employee", "relevant_titles": ["员工考勤制度"]}
-{"name": "employee-invoice-blocked", "query": "发票多久之内必须提交", "role": "employee", "relevant_titles": [], "forbidden_titles": ["财务发票管理"]}
-{"name": "finance-invoice", "query": "发票超过30天还能报销吗", "role": "finance", "relevant_titles": ["财务发票管理"]}
-{"name": "admin-permission", "query": "怎么给员工开通系统权限", "role": "admin", "relevant_titles": ["系统管理员手册"]}
-{"name": "employee-permission-blocked", "query": "管理员权限变更记录保留多久", "role": "employee", "relevant_titles": [], "forbidden_titles": ["系统管理员手册"]}
-{"name": "anyone-company", "query": "公司是做什么的什么时候成立", "role": "employee", "relevant_titles": ["公司简介"]}
+{"name":"employee-travel","query":"差旅住宿费一天多少钱","role":"employee","case_type":"scored","relevant_doc_ids":["travel_policy"],"annotation_basis":"差旅报销标准明确写有不同城市住宿费的每日标准。"}
+{"name":"finance-travel","query":"出差住宿标准是多少","role":"finance","case_type":"scored","relevant_doc_ids":["travel_policy"],"annotation_basis":"差旅报销标准列出住宿费标准；finance 角色可访问 employee 级文档。"}
+{"name":"employee-leave","query":"年假有几天怎么请假","role":"employee","case_type":"scored","relevant_doc_ids":["attendance_policy"],"annotation_basis":"员工考勤制度说明年假天数、申请方式与有效期。"}
+{"name":"employee-invoice-blocked","query":"发票多久之内必须提交","role":"employee","case_type":"permission_restricted","forbidden_doc_ids":["invoice_policy"],"annotation_basis":"问题对应财务发票管理中的 30 天规定；该文档权限为 finance，employee 不可访问。"}
+{"name":"finance-invoice","query":"发票超过30天还能报销吗","role":"finance","case_type":"scored","relevant_doc_ids":["invoice_policy"],"annotation_basis":"财务发票管理说明超期提交需附情况说明并由财务负责人审批。"}
+{"name":"admin-permission","query":"怎么给员工开通系统权限","role":"admin","case_type":"scored","relevant_doc_ids":["admin_manual"],"annotation_basis":"系统管理员手册说明权限中心角色开通流程及主管工单要求。"}
+{"name":"employee-permission-blocked","query":"管理员权限变更记录保留多久","role":"employee","case_type":"permission_restricted","forbidden_doc_ids":["admin_manual"],"annotation_basis":"问题对应系统管理员手册中的 180 天记录保留规定；该文档权限为 admin，employee 不可访问。"}
+{"name":"anyone-company","query":"公司是做什么的什么时候成立","role":"employee","case_type":"scored","relevant_doc_ids":["company_profile"],"annotation_basis":"公司简介直接陈述成立年份、总部及主营业务。"}
+{"name":"company-new-york-office","query":"公司在纽约设有哪些办公室","role":"employee","case_type":"no_answer","annotation_basis":"公司简介仅列总部上海和部门构成，没有纽约办公室信息；语料中无其他公司地点资料。"}

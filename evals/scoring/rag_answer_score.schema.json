@@ -1,0 +1,100 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "AgentBackend local RAG answer score row",
+  "type": "object",
+  "required": [
+    "case_id",
+    "split",
+    "case_type",
+    "variant",
+    "answer",
+    "retrieved_evidence",
+    "fact_checks",
+    "answer_claims",
+    "unsupported_facts",
+    "correct_abstention",
+    "human_review"
+  ],
+  "properties": {
+    "case_id": {"type": "string", "minLength": 1},
+    "split": {"enum": ["calibration", "validation"]},
+    "case_type": {"enum": ["scored", "no_answer"]},
+    "variant": {"enum": ["A", "B"]},
+    "answer": {"type": "string"},
+    "retrieved_evidence": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": ["doc_id", "text"],
+        "properties": {
+          "doc_id": {"type": "string", "minLength": 1},
+          "text": {"type": "string", "minLength": 1}
+        },
+        "additionalProperties": false
+      }
+    },
+    "fact_checks": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": ["fact_id", "covered", "evidence_supported", "evidence_quotes", "notes"],
+        "properties": {
+          "fact_id": {"type": "string", "minLength": 1},
+          "covered": {"type": ["boolean", "null"]},
+          "evidence_supported": {"type": ["boolean", "null"]},
+          "evidence_quotes": {"$ref": "#/$defs/evidenceQuotes"},
+          "notes": {"type": "string"}
+        },
+        "additionalProperties": false
+      }
+    },
+    "answer_claims": {
+      "description": "Atomic factual claims made in the answer; abstention wording itself is scored separately.",
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": ["claim_id", "text", "support_status", "evidence_quotes"],
+        "properties": {
+          "claim_id": {"type": "string", "minLength": 1},
+          "text": {"type": "string", "minLength": 1},
+          "support_status": {"enum": ["supported", "unsupported"]},
+          "evidence_quotes": {"$ref": "#/$defs/evidenceQuotes"}
+        },
+        "additionalProperties": false
+      }
+    },
+    "unsupported_facts": {
+      "description": "Must exactly mirror answer_claims marked unsupported, in order.",
+      "type": "array",
+      "items": {"type": "string", "minLength": 1}
+    },
+    "correct_abstention": {"type": ["boolean", "null"]},
+    "human_review": {
+      "type": "object",
+      "required": ["status", "primary_reviewer", "secondary_reviewer", "adjudication", "notes"],
+      "properties": {
+        "status": {"enum": ["pending", "reviewed", "adjudicated"]},
+        "primary_reviewer": {"type": "string"},
+        "secondary_reviewer": {"type": "string"},
+        "adjudication": {"type": "string"},
+        "notes": {"type": "string"}
+      },
+      "additionalProperties": false
+    }
+  },
+  "$defs": {
+    "evidenceQuotes": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": ["doc_id", "quote"],
+        "properties": {
+          "doc_id": {"type": "string", "minLength": 1},
+          "quote": {"type": "string", "minLength": 1}
+        },
+        "additionalProperties": false
+      }
+    }
+  },
+  "additionalProperties": false
+}

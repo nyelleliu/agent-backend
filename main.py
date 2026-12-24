@@ -21,6 +21,8 @@ from typing import Literal
 from openai import OpenAI
 import datetime
 import chromadb
+from fastapi.responses import FileResponse
+from pathlib import Path
 from app.tools import tool_registry
 from app.agent.loop import AgentLoop
 from app.agent.request_budget import DEFAULT_MAX_CONTEXT_CHARS
@@ -37,6 +39,7 @@ from app.planner.planner import Planner
 from app.planner.state import TaskState
 from app.permissions.checker import PermissionChecker
 from app.skills import skill_registry
+from app.rag.embedding import open_collection
 from app.skills.knowledge import KnowledgeSearchSkill
 from app.skills.data_analysis import DataAnalysisSkill
 from app.rag.chunker import TextChunker
@@ -200,7 +203,7 @@ CHROMA_PERSIST_DIRECTORY = os.getenv(
 chroma_client = chromadb.PersistentClient(
     path=CHROMA_PERSIST_DIRECTORY,
 )
-collection = chroma_client.get_or_create_collection(name="my_docs")
+collection = open_collection(chroma_client, "my_docs")
 
 skill_registry.register(KnowledgeSearchSkill(collection, tool_registry))
 
@@ -619,6 +622,11 @@ def _too_many_requests(detail: str, retry_after: int) -> HTTPException:
         detail=detail,
         headers={"Retry-After": str(retry_after)},
     )
+
+
+@app.get("/demo", include_in_schema=False)
+def demo_page():
+    return FileResponse(Path(__file__).parent / "static" / "demo.html")
 
 
 @app.post("/register")
