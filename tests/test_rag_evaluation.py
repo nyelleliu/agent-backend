@@ -195,6 +195,18 @@ class FakeCollection:
                 if any(term in document["text"] for term in terms)
             ]
 
+        # Simulate vector relevance: rank by query-term overlap so the
+        # candidate pool is not just the first documents in corpus order
+        # (the real Chroma collection returns nearest neighbours).
+        from app.rag.terms import extract_terms
+
+        query_terms = set(extract_terms(query_texts[0])) if query_texts else set()
+        rows.sort(
+            key=lambda document: len(
+                query_terms & set(extract_terms(document["text"] + document["title"]))
+            ),
+            reverse=True,
+        )
         rows = rows[:n_results]
 
         result = {

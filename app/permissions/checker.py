@@ -1,4 +1,4 @@
-﻿class PermissionChecker:
+class PermissionChecker:
     ROLE_PERMISSIONS = {
         "employee": {
             "knowledge_search",
@@ -26,11 +26,15 @@
     # Maps MCP tool name -> roles allowed to execute it. MCP tools
     # NOT listed here are denied for every role (default deny); they
     # never inherit employee/finance/admin permissions implicitly.
-    # get_company_info only returns static public company facts
-    # (same sensitivity level as get_current_time), so it is granted
-    # to all existing roles.
+    # search_company_knowledge / get_company_info only read public
+    # documents (the MCP server enforces permission="public" itself),
+    # so they are granted to all existing roles.
+    # get_knowledge_base_stats exposes corpus composition metadata,
+    # so it is admin-only.
     MCP_ROLE_PERMISSIONS = {
+        "search_company_knowledge": {"employee", "finance", "admin"},
         "get_company_info": {"employee", "finance", "admin"},
+        "get_knowledge_base_stats": {"admin"},
     }
 
     DOCUMENT_PERMISSIONS = {

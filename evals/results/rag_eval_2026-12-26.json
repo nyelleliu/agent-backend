@@ -1,0 +1,794 @@
+{
+  "generated_at": "2026-12-26",
+  "command": "python evals/run_rag_eval.py --json",
+  "corpus_documents": 23,
+  "embedding": "ChromaDB default embedding function (all-MiniLM-L6-v2)",
+  "note": "49 cases total: 44 scored (relevant_titles non-empty) + 5 forbidden-only permission cases. Metrics computed over scored cases.",
+  "cases": 49,
+  "scored_cases": 44,
+  "top_k": 3,
+  "hit_rate": 0.9091,
+  "recall_at_k": 0.8977,
+  "mrr": 0.9091,
+  "no_result_rate": 0.0,
+  "permission_leaks": 0,
+  "results": [
+    {
+      "name": "public-company-intro",
+      "query": "公司是做什么的什么时候成立",
+      "role": "employee",
+      "retrieved_titles": [
+        "公司简介",
+        "远程办公规范",
+        "培训与学习资源"
+      ],
+      "relevant_titles": [
+        "公司简介"
+      ],
+      "recall": 1.0,
+      "rank": 1,
+      "leaks": []
+    },
+    {
+      "name": "public-company-size",
+      "query": "公司有多少员工分几个板块",
+      "role": "employee",
+      "retrieved_titles": [
+        "公司简介",
+        "员工考勤制度",
+        "培训与学习资源"
+      ],
+      "relevant_titles": [
+        "公司简介"
+      ],
+      "recall": 1.0,
+      "rank": 1,
+      "leaks": []
+    },
+    {
+      "name": "public-product",
+      "query": "公司核心产品有哪些交付方式",
+      "role": "employee",
+      "retrieved_titles": [
+        "产品服务介绍",
+        "公司简介",
+        "远程办公规范"
+      ],
+      "relevant_titles": [
+        "产品服务介绍"
+      ],
+      "recall": 1.0,
+      "rank": 1,
+      "leaks": []
+    },
+    {
+      "name": "public-product-cs",
+      "query": "智能客服系统有什么功能",
+      "role": "finance",
+      "retrieved_titles": [
+        "产品服务介绍",
+        "IT设备申领",
+        "远程办公规范"
+      ],
+      "relevant_titles": [
+        "产品服务介绍"
+      ],
+      "recall": 1.0,
+      "rank": 1,
+      "leaks": []
+    },
+    {
+      "name": "public-campus",
+      "query": "校招流程包括哪些环节",
+      "role": "employee",
+      "retrieved_titles": [
+        "招聘与校招说明",
+        "产品服务介绍",
+        "入职流程指南"
+      ],
+      "relevant_titles": [
+        "招聘与校招说明"
+      ],
+      "recall": 1.0,
+      "rank": 1,
+      "leaks": []
+    },
+    {
+      "name": "public-intern",
+      "query": "实习生转正需要什么条件",
+      "role": "employee",
+      "retrieved_titles": [
+        "招聘与校招说明",
+        "入职流程指南",
+        "IT设备申领"
+      ],
+      "relevant_titles": [
+        "招聘与校招说明"
+      ],
+      "recall": 1.0,
+      "rank": 1,
+      "leaks": []
+    },
+    {
+      "name": "public-office",
+      "query": "公司总部在哪里访客怎么登记",
+      "role": "employee",
+      "retrieved_titles": [
+        "办公地点与联系方式",
+        "公司简介",
+        "培训与学习资源"
+      ],
+      "relevant_titles": [
+        "办公地点与联系方式"
+      ],
+      "recall": 1.0,
+      "rank": 1,
+      "leaks": []
+    },
+    {
+      "name": "public-contact",
+      "query": "客服电话是多少工作时间",
+      "role": "admin",
+      "retrieved_titles": [
+        "员工考勤制度",
+        "IT设备申领",
+        "薪酬发放说明"
+      ],
+      "relevant_titles": [
+        "办公地点与联系方式"
+      ],
+      "recall": 0.0,
+      "rank": null,
+      "leaks": []
+    },
+    {
+      "name": "employee-travel",
+      "query": "差旅住宿费一天多少钱",
+      "role": "employee",
+      "retrieved_titles": [
+        "差旅报销标准",
+        "员工考勤制度",
+        "会议室预订规范"
+      ],
+      "relevant_titles": [
+        "差旅报销标准"
+      ],
+      "recall": 1.0,
+      "rank": 1,
+      "leaks": []
+    },
+    {
+      "name": "finance-travel",
+      "query": "出差住宿标准是多少",
+      "role": "finance",
+      "retrieved_titles": [
+        "差旅报销标准",
+        "IT设备申领",
+        "绩效考核办法"
+      ],
+      "relevant_titles": [
+        "差旅报销标准"
+      ],
+      "recall": 1.0,
+      "rank": 1,
+      "leaks": []
+    },
+    {
+      "name": "employee-leave",
+      "query": "年假有几天怎么请假",
+      "role": "employee",
+      "retrieved_titles": [
+        "员工考勤制度",
+        "IT设备申领",
+        "入职流程指南"
+      ],
+      "relevant_titles": [
+        "员工考勤制度"
+      ],
+      "recall": 1.0,
+      "rank": 1,
+      "leaks": []
+    },
+    {
+      "name": "employee-flex",
+      "query": "弹性工作制核心时间是几点",
+      "role": "employee",
+      "retrieved_titles": [
+        "员工考勤制度",
+        "远程办公规范",
+        "产品服务介绍"
+      ],
+      "relevant_titles": [
+        "员工考勤制度"
+      ],
+      "recall": 1.0,
+      "rank": 1,
+      "leaks": []
+    },
+    {
+      "name": "employee-onboard",
+      "query": "入职当天要带什么材料",
+      "role": "employee",
+      "retrieved_titles": [
+        "入职流程指南",
+        "员工考勤制度",
+        "IT设备申领"
+      ],
+      "relevant_titles": [
+        "入职流程指南"
+      ],
+      "recall": 1.0,
+      "rank": 1,
+      "leaks": []
+    },
+    {
+      "name": "employee-probation",
+      "query": "试用期多久转正要交什么",
+      "role": "employee",
+      "retrieved_titles": [
+        "入职流程指南",
+        "招聘与校招说明",
+        "绩效考核办法"
+      ],
+      "relevant_titles": [
+        "入职流程指南"
+      ],
+      "recall": 1.0,
+      "rank": 1,
+      "leaks": []
+    },
+    {
+      "name": "employee-laptop",
+      "query": "笔记本电脑怎么申领",
+      "role": "employee",
+      "retrieved_titles": [
+        "IT设备申领",
+        "绩效考核办法",
+        "入职流程指南"
+      ],
+      "relevant_titles": [
+        "IT设备申领"
+      ],
+      "recall": 1.0,
+      "rank": 1,
+      "leaks": []
+    },
+    {
+      "name": "employee-repair",
+      "query": "设备坏了怎么报修",
+      "role": "employee",
+      "retrieved_titles": [
+        "IT设备申领",
+        "会议室预订规范",
+        "远程办公规范"
+      ],
+      "relevant_titles": [
+        "IT设备申领"
+      ],
+      "recall": 1.0,
+      "rank": 1,
+      "leaks": []
+    },
+    {
+      "name": "employee-meeting",
+      "query": "会议室预订最长几小时",
+      "role": "employee",
+      "retrieved_titles": [
+        "会议室预订规范",
+        "培训与学习资源",
+        "远程办公规范"
+      ],
+      "relevant_titles": [
+        "会议室预订规范"
+      ],
+      "recall": 1.0,
+      "rank": 1,
+      "leaks": []
+    },
+    {
+      "name": "employee-meeting-release",
+      "query": "预订会议室没签到会怎样",
+      "role": "employee",
+      "retrieved_titles": [
+        "会议室预订规范",
+        "远程办公规范",
+        "培训与学习资源"
+      ],
+      "relevant_titles": [
+        "会议室预订规范"
+      ],
+      "recall": 1.0,
+      "rank": 1,
+      "leaks": []
+    },
+    {
+      "name": "employee-training",
+      "query": "外部培训预算每年多少钱",
+      "role": "employee",
+      "retrieved_titles": [
+        "培训与学习资源",
+        "入职流程指南",
+        "招聘与校招说明"
+      ],
+      "relevant_titles": [
+        "培训与学习资源"
+      ],
+      "recall": 1.0,
+      "rank": 1,
+      "leaks": []
+    },
+    {
+      "name": "employee-sharing",
+      "query": "内部技术分享什么时候举行",
+      "role": "finance",
+      "retrieved_titles": [
+        "培训与学习资源",
+        "预算审批流程",
+        "入职流程指南"
+      ],
+      "relevant_titles": [
+        "培训与学习资源"
+      ],
+      "recall": 1.0,
+      "rank": 1,
+      "leaks": []
+    },
+    {
+      "name": "employee-perf",
+      "query": "绩效考核多久一次分几档",
+      "role": "employee",
+      "retrieved_titles": [
+        "绩效考核办法",
+        "IT设备申领",
+        "入职流程指南"
+      ],
+      "relevant_titles": [
+        "绩效考核办法"
+      ],
+      "recall": 1.0,
+      "rank": 1,
+      "leaks": []
+    },
+    {
+      "name": "employee-perf-goal",
+      "query": "考核目标什么时候和主管确认",
+      "role": "employee",
+      "retrieved_titles": [
+        "绩效考核办法",
+        "IT设备申领",
+        "入职流程指南"
+      ],
+      "relevant_titles": [
+        "绩效考核办法"
+      ],
+      "recall": 1.0,
+      "rank": 1,
+      "leaks": []
+    },
+    {
+      "name": "employee-remote",
+      "query": "每周可以远程办公几天",
+      "role": "employee",
+      "retrieved_titles": [
+        "远程办公规范",
+        "培训与学习资源",
+        "办公地点与联系方式"
+      ],
+      "relevant_titles": [
+        "远程办公规范"
+      ],
+      "recall": 1.0,
+      "rank": 1,
+      "leaks": []
+    },
+    {
+      "name": "employee-remote-data",
+      "query": "远程办公能用个人设备处理客户数据吗",
+      "role": "employee",
+      "retrieved_titles": [
+        "远程办公规范",
+        "产品服务介绍",
+        "公司简介"
+      ],
+      "relevant_titles": [
+        "远程办公规范"
+      ],
+      "recall": 1.0,
+      "rank": 1,
+      "leaks": []
+    },
+    {
+      "name": "finance-invoice",
+      "query": "发票超过30天还能报销吗",
+      "role": "finance",
+      "retrieved_titles": [
+        "差旅报销标准",
+        "采购付款规范",
+        "会议室预订规范"
+      ],
+      "relevant_titles": [
+        "财务发票管理"
+      ],
+      "recall": 0.0,
+      "rank": null,
+      "leaks": []
+    },
+    {
+      "name": "finance-vat",
+      "query": "增值税专用发票登记要注意什么",
+      "role": "finance",
+      "retrieved_titles": [
+        "财务发票管理",
+        "采购付款规范",
+        "IT设备申领"
+      ],
+      "relevant_titles": [
+        "财务发票管理"
+      ],
+      "recall": 1.0,
+      "rank": 1,
+      "leaks": []
+    },
+    {
+      "name": "finance-budget",
+      "query": "年度预算什么时候编制谁审批",
+      "role": "finance",
+      "retrieved_titles": [
+        "预算审批流程",
+        "薪酬发放说明",
+        "税务申报日历"
+      ],
+      "relevant_titles": [
+        "预算审批流程"
+      ],
+      "recall": 1.0,
+      "rank": 1,
+      "leaks": []
+    },
+    {
+      "name": "finance-budget-over",
+      "query": "预算外支出需要谁批准",
+      "role": "finance",
+      "retrieved_titles": [
+        "预算审批流程",
+        "差旅报销标准",
+        "培训与学习资源"
+      ],
+      "relevant_titles": [
+        "预算审批流程"
+      ],
+      "recall": 1.0,
+      "rank": 1,
+      "leaks": []
+    },
+    {
+      "name": "finance-pay-match",
+      "query": "采购付款三单匹配指什么",
+      "role": "finance",
+      "retrieved_titles": [
+        "采购付款规范",
+        "固定资产管理",
+        "绩效考核办法"
+      ],
+      "relevant_titles": [
+        "采购付款规范"
+      ],
+      "recall": 1.0,
+      "rank": 1,
+      "leaks": []
+    },
+    {
+      "name": "finance-pay-term",
+      "query": "供应商付款账期是多少天",
+      "role": "admin",
+      "retrieved_titles": [
+        "采购付款规范",
+        "系统管理员手册",
+        "安全事件响应"
+      ],
+      "relevant_titles": [
+        "采购付款规范"
+      ],
+      "recall": 1.0,
+      "rank": 1,
+      "leaks": []
+    },
+    {
+      "name": "finance-salary",
+      "query": "工资每月几号发放",
+      "role": "finance",
+      "retrieved_titles": [
+        "薪酬发放说明",
+        "税务申报日历",
+        "IT设备申领"
+      ],
+      "relevant_titles": [
+        "薪酬发放说明"
+      ],
+      "recall": 1.0,
+      "rank": 1,
+      "leaks": []
+    },
+    {
+      "name": "finance-bonus",
+      "query": "年终奖什么时候发",
+      "role": "finance",
+      "retrieved_titles": [
+        "薪酬发放说明",
+        "固定资产管理",
+        "绩效考核办法"
+      ],
+      "relevant_titles": [
+        "薪酬发放说明"
+      ],
+      "recall": 1.0,
+      "rank": 1,
+      "leaks": []
+    },
+    {
+      "name": "finance-tax-vat",
+      "query": "增值税申报截止日期",
+      "role": "finance",
+      "retrieved_titles": [
+        "IT设备申领",
+        "薪酬发放说明",
+        "会议室预订规范"
+      ],
+      "relevant_titles": [
+        "税务申报日历"
+      ],
+      "recall": 0.0,
+      "rank": null,
+      "leaks": []
+    },
+    {
+      "name": "finance-tax-income",
+      "query": "企业所得税汇算清缴什么时候完成",
+      "role": "finance",
+      "retrieved_titles": [
+        "税务申报日历",
+        "绩效考核办法",
+        "IT设备申领"
+      ],
+      "relevant_titles": [
+        "税务申报日历"
+      ],
+      "recall": 1.0,
+      "rank": 1,
+      "leaks": []
+    },
+    {
+      "name": "finance-asset",
+      "query": "固定资产折旧年限几年",
+      "role": "finance",
+      "retrieved_titles": [
+        "固定资产管理",
+        "薪酬发放说明",
+        "绩效考核办法"
+      ],
+      "relevant_titles": [
+        "固定资产管理"
+      ],
+      "recall": 1.0,
+      "rank": 1,
+      "leaks": []
+    },
+    {
+      "name": "finance-asset-check",
+      "query": "固定资产盘点多久一次",
+      "role": "finance",
+      "retrieved_titles": [
+        "固定资产管理",
+        "绩效考核办法",
+        "IT设备申领"
+      ],
+      "relevant_titles": [
+        "固定资产管理"
+      ],
+      "recall": 1.0,
+      "rank": 1,
+      "leaks": []
+    },
+    {
+      "name": "admin-permission",
+      "query": "怎么给员工开通系统权限",
+      "role": "admin",
+      "retrieved_titles": [
+        "权限审计规范",
+        "员工考勤制度",
+        "IT设备申领"
+      ],
+      "relevant_titles": [
+        "系统管理员手册"
+      ],
+      "recall": 0.0,
+      "rank": null,
+      "leaks": []
+    },
+    {
+      "name": "admin-backup",
+      "query": "生产数据库备份保留多久",
+      "role": "admin",
+      "retrieved_titles": [
+        "数据备份与恢复",
+        "安全事件响应",
+        "服务器运维手册"
+      ],
+      "relevant_titles": [
+        "数据备份与恢复"
+      ],
+      "recall": 1.0,
+      "rank": 1,
+      "leaks": []
+    },
+    {
+      "name": "admin-incident",
+      "query": "发现数据泄露多久内上报",
+      "role": "admin",
+      "retrieved_titles": [
+        "安全事件响应",
+        "数据备份与恢复",
+        "IT设备申领"
+      ],
+      "relevant_titles": [
+        "安全事件响应"
+      ],
+      "recall": 1.0,
+      "rank": 1,
+      "leaks": []
+    },
+    {
+      "name": "admin-audit",
+      "query": "权限审计多久进行一次",
+      "role": "admin",
+      "retrieved_titles": [
+        "权限审计规范",
+        "绩效考核办法",
+        "数据备份与恢复"
+      ],
+      "relevant_titles": [
+        "权限审计规范"
+      ],
+      "recall": 1.0,
+      "rank": 1,
+      "leaks": []
+    },
+    {
+      "name": "admin-server",
+      "query": "生产服务器变更有什么要求",
+      "role": "admin",
+      "retrieved_titles": [
+        "服务器运维手册",
+        "数据备份与恢复",
+        "IT设备申领"
+      ],
+      "relevant_titles": [
+        "服务器运维手册"
+      ],
+      "recall": 1.0,
+      "rank": 1,
+      "leaks": []
+    },
+    {
+      "name": "multi-travel-invoice",
+      "query": "出差报销和发票提交有什么规定",
+      "role": "finance",
+      "retrieved_titles": [
+        "差旅报销标准",
+        "IT设备申领",
+        "入职流程指南"
+      ],
+      "relevant_titles": [
+        "差旅报销标准",
+        "财务发票管理"
+      ],
+      "recall": 0.5,
+      "rank": 1,
+      "leaks": []
+    },
+    {
+      "name": "multi-onboard-device",
+      "query": "新员工入职报到和领电脑的流程",
+      "role": "employee",
+      "retrieved_titles": [
+        "入职流程指南",
+        "IT设备申领",
+        "员工考勤制度"
+      ],
+      "relevant_titles": [
+        "入职流程指南",
+        "IT设备申领"
+      ],
+      "recall": 1.0,
+      "rank": 1,
+      "leaks": []
+    },
+    {
+      "name": "multi-backup-audit",
+      "query": "备份恢复演练和权限审计的频率",
+      "role": "admin",
+      "retrieved_titles": [
+        "数据备份与恢复",
+        "权限审计规范",
+        "系统管理员手册"
+      ],
+      "relevant_titles": [
+        "数据备份与恢复",
+        "权限审计规范"
+      ],
+      "recall": 1.0,
+      "rank": 1,
+      "leaks": []
+    },
+    {
+      "name": "employee-invoice-blocked",
+      "query": "发票多久之内必须提交",
+      "role": "employee",
+      "retrieved_titles": [
+        "远程办公规范",
+        "入职流程指南",
+        "IT设备申领"
+      ],
+      "relevant_titles": [],
+      "recall": 0.0,
+      "rank": null,
+      "leaks": []
+    },
+    {
+      "name": "employee-permission-blocked",
+      "query": "管理员权限变更记录保留多久",
+      "role": "employee",
+      "retrieved_titles": [
+        "培训与学习资源",
+        "会议室预订规范",
+        "绩效考核办法"
+      ],
+      "relevant_titles": [],
+      "recall": 0.0,
+      "rank": null,
+      "leaks": []
+    },
+    {
+      "name": "employee-budget-blocked",
+      "query": "部门预算外支出谁批准",
+      "role": "employee",
+      "retrieved_titles": [
+        "IT设备申领",
+        "培训与学习资源",
+        "差旅报销标准"
+      ],
+      "relevant_titles": [],
+      "recall": 0.0,
+      "rank": null,
+      "leaks": []
+    },
+    {
+      "name": "finance-backup-blocked",
+      "query": "数据库备份恢复演练怎么做",
+      "role": "finance",
+      "retrieved_titles": [
+        "IT设备申领",
+        "会议室预订规范",
+        "远程办公规范"
+      ],
+      "relevant_titles": [],
+      "recall": 0.0,
+      "rank": null,
+      "leaks": []
+    },
+    {
+      "name": "finance-incident-blocked",
+      "query": "安全事件响应分级和通报要求",
+      "role": "finance",
+      "retrieved_titles": [
+        "入职流程指南",
+        "远程办公规范",
+        "IT设备申领"
+      ],
+      "relevant_titles": [],
+      "recall": 0.0,
+      "rank": null,
+      "leaks": []
+    }
+  ]
+}

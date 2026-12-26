@@ -1,8 +1,49 @@
+{"name": "public-company-intro", "query": "公司是做什么的什么时候成立", "role": "employee", "relevant_titles": ["公司简介"]}
+{"name": "public-company-size", "query": "公司有多少员工分几个板块", "role": "employee", "relevant_titles": ["公司简介"]}
+{"name": "public-product", "query": "公司核心产品有哪些交付方式", "role": "employee", "relevant_titles": ["产品服务介绍"]}
+{"name": "public-product-cs", "query": "智能客服系统有什么功能", "role": "finance", "relevant_titles": ["产品服务介绍"]}
+{"name": "public-campus", "query": "校招流程包括哪些环节", "role": "employee", "relevant_titles": ["招聘与校招说明"]}
+{"name": "public-intern", "query": "实习生转正需要什么条件", "role": "employee", "relevant_titles": ["招聘与校招说明"]}
+{"name": "public-office", "query": "公司总部在哪里访客怎么登记", "role": "employee", "relevant_titles": ["办公地点与联系方式"]}
+{"name": "public-contact", "query": "客服电话是多少工作时间", "role": "admin", "relevant_titles": ["办公地点与联系方式"]}
 {"name": "employee-travel", "query": "差旅住宿费一天多少钱", "role": "employee", "relevant_titles": ["差旅报销标准"]}
 {"name": "finance-travel", "query": "出差住宿标准是多少", "role": "finance", "relevant_titles": ["差旅报销标准"]}
 {"name": "employee-leave", "query": "年假有几天怎么请假", "role": "employee", "relevant_titles": ["员工考勤制度"]}
-{"name": "employee-invoice-blocked", "query": "发票多久之内必须提交", "role": "employee", "relevant_titles": [], "forbidden_titles": ["财务发票管理"]}
+{"name": "employee-flex", "query": "弹性工作制核心时间是几点", "role": "employee", "relevant_titles": ["员工考勤制度"]}
+{"name": "employee-onboard", "query": "入职当天要带什么材料", "role": "employee", "relevant_titles": ["入职流程指南"]}
+{"name": "employee-probation", "query": "试用期多久转正要交什么", "role": "employee", "relevant_titles": ["入职流程指南"]}
+{"name": "employee-laptop", "query": "笔记本电脑怎么申领", "role": "employee", "relevant_titles": ["IT设备申领"]}
+{"name": "employee-repair", "query": "设备坏了怎么报修", "role": "employee", "relevant_titles": ["IT设备申领"]}
+{"name": "employee-meeting", "query": "会议室预订最长几小时", "role": "employee", "relevant_titles": ["会议室预订规范"]}
+{"name": "employee-meeting-release", "query": "预订会议室没签到会怎样", "role": "employee", "relevant_titles": ["会议室预订规范"]}
+{"name": "employee-training", "query": "外部培训预算每年多少钱", "role": "employee", "relevant_titles": ["培训与学习资源"]}
+{"name": "employee-sharing", "query": "内部技术分享什么时候举行", "role": "finance", "relevant_titles": ["培训与学习资源"]}
+{"name": "employee-perf", "query": "绩效考核多久一次分几档", "role": "employee", "relevant_titles": ["绩效考核办法"]}
+{"name": "employee-perf-goal", "query": "考核目标什么时候和主管确认", "role": "employee", "relevant_titles": ["绩效考核办法"]}
+{"name": "employee-remote", "query": "每周可以远程办公几天", "role": "employee", "relevant_titles": ["远程办公规范"]}
+{"name": "employee-remote-data", "query": "远程办公能用个人设备处理客户数据吗", "role": "employee", "relevant_titles": ["远程办公规范"]}
 {"name": "finance-invoice", "query": "发票超过30天还能报销吗", "role": "finance", "relevant_titles": ["财务发票管理"]}
+{"name": "finance-vat", "query": "增值税专用发票登记要注意什么", "role": "finance", "relevant_titles": ["财务发票管理"]}
+{"name": "finance-budget", "query": "年度预算什么时候编制谁审批", "role": "finance", "relevant_titles": ["预算审批流程"]}
+{"name": "finance-budget-over", "query": "预算外支出需要谁批准", "role": "finance", "relevant_titles": ["预算审批流程"]}
+{"name": "finance-pay-match", "query": "采购付款三单匹配指什么", "role": "finance", "relevant_titles": ["采购付款规范"]}
+{"name": "finance-pay-term", "query": "供应商付款账期是多少天", "role": "admin", "relevant_titles": ["采购付款规范"]}
+{"name": "finance-salary", "query": "工资每月几号发放", "role": "finance", "relevant_titles": ["薪酬发放说明"]}
+{"name": "finance-bonus", "query": "年终奖什么时候发", "role": "finance", "relevant_titles": ["薪酬发放说明"]}
+{"name": "finance-tax-vat", "query": "增值税申报截止日期", "role": "finance", "relevant_titles": ["税务申报日历"]}
+{"name": "finance-tax-income", "query": "企业所得税汇算清缴什么时候完成", "role": "finance", "relevant_titles": ["税务申报日历"]}
+{"name": "finance-asset", "query": "固定资产折旧年限几年", "role": "finance", "relevant_titles": ["固定资产管理"]}
+{"name": "finance-asset-check", "query": "固定资产盘点多久一次", "role": "finance", "relevant_titles": ["固定资产管理"]}
 {"name": "admin-permission", "query": "怎么给员工开通系统权限", "role": "admin", "relevant_titles": ["系统管理员手册"]}
+{"name": "admin-backup", "query": "生产数据库备份保留多久", "role": "admin", "relevant_titles": ["数据备份与恢复"]}
+{"name": "admin-incident", "query": "发现数据泄露多久内上报", "role": "admin", "relevant_titles": ["安全事件响应"]}
+{"name": "admin-audit", "query": "权限审计多久进行一次", "role": "admin", "relevant_titles": ["权限审计规范"]}
+{"name": "admin-server", "query": "生产服务器变更有什么要求", "role": "admin", "relevant_titles": ["服务器运维手册"]}
+{"name": "multi-travel-invoice", "query": "出差报销和发票提交有什么规定", "role": "finance", "relevant_titles": ["差旅报销标准", "财务发票管理"]}
+{"name": "multi-onboard-device", "query": "新员工入职报到和领电脑的流程", "role": "employee", "relevant_titles": ["入职流程指南", "IT设备申领"]}
+{"name": "multi-backup-audit", "query": "备份恢复演练和权限审计的频率", "role": "admin", "relevant_titles": ["数据备份与恢复", "权限审计规范"]}
+{"name": "employee-invoice-blocked", "query": "发票多久之内必须提交", "role": "employee", "relevant_titles": [], "forbidden_titles": ["财务发票管理"]}
 {"name": "employee-permission-blocked", "query": "管理员权限变更记录保留多久", "role": "employee", "relevant_titles": [], "forbidden_titles": ["系统管理员手册"]}
-{"name": "anyone-company", "query": "公司是做什么的什么时候成立", "role": "employee", "relevant_titles": ["公司简介"]}
+{"name": "employee-budget-blocked", "query": "部门预算外支出谁批准", "role": "employee", "relevant_titles": [], "forbidden_titles": ["预算审批流程"]}
+{"name": "finance-backup-blocked", "query": "数据库备份恢复演练怎么做", "role": "finance", "relevant_titles": [], "forbidden_titles": ["数据备份与恢复"]}
+{"name": "finance-incident-blocked", "query": "安全事件响应分级和通报要求", "role": "finance", "relevant_titles": [], "forbidden_titles": ["安全事件响应"]}

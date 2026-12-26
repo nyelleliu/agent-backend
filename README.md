@@ -1,8 +1,8 @@
-# Agent Backend
+# 受权限约束的工具调用 Agent 系统（AgentLoop 编排 + RAG + MCP）
 
-一个面向企业内部知识问答和受权限约束工具调用的 AI Agent 后端练习项目。项目用 FastAPI 提供 API，以 AgentLoop 编排模型、Tool、Skill、MCP 与 RAG，并用 MySQL、Redis 和 Chroma 保存业务状态、对话摘要及知识文档。
+一个面向企业内部场景的 AI Agent 后端项目：模型可以调用工具，但每一次调用都受角色权限约束——展示 schema 前过滤、执行前复检、MCP 工具显式 allow-list 默认拒绝、RAG 文档按 public/employee/finance/admin 分级过滤。项目用 FastAPI 提供 API，以 AgentLoop 编排模型、Tool、Skill、MCP 与 RAG，并用 MySQL、Redis 和 Chroma 保存业务状态、对话摘要及知识文档。
 
-> **验证范围：** 本文描述当前 `main` 中的源码与评测文件，不代表本次 README 更新运行过测试、真实 LLM 评测或生产部署。离线 Fake Client 结果只代表预设响应下的流程检查；已记录的评测结果见“测试与评测”一节。
+> **验证范围：** 本文描述当前源码与评测文件。2026-12-26 实跑结果（pytest、49 问 RAG 评测）见“测试与评测”一节并留档于 `evals/results/`；离线 Fake Client 结果只代表预设响应下的流程检查，不代表真实 LLM 效果或生产部署。
 
 ## 项目能力
 
@@ -57,16 +57,16 @@ AgentLoop 默认最多 5 次模型循环；存在计划时循环上限会按计�
 
 - Tool 通过 `ToolRegistry` 注册；当前默认工具包括 calculator、current time 和差旅预算。
 - Skill 通过 `SkillRegistry` 注册；主要能力是 `knowledge_search` 和 `data_analysis`。
-- MCP server 工具由 `MCPToolRegistry` 发现，经 Adapter 转成模型函数 schema，再由 MCPClient 通过 stdio 会话调用。内置示例 server 位于 `app/mcp_server.py`。
+- MCP server 工具由 `MCPToolRegistry` 发现，经 Adapter 转成模型函数 schema，再由 MCPClient 通过 stdio 会话调用。内置 server（`app/mcp_server.py`）把真实 Chroma 知识库暴露为 MCP 工具：`search_company_knowledge` / `get_company_info` 只检索 public 文档（server 不接收调用方角色，自己执行最严级别，防御纵深），`get_knowledge_base_stats` 只返回各权限级别的 chunk 计数且仅 admin 可用。
 - AgentLoop 向模型展示能力前按角色过滤，并在每次执行前再次检查；未配置 PermissionChecker 时默认不展示、不执行。动态 MCP 工具使用单独的显式 allow-list，未列入的工具对所有角色拒绝。
 
 当前规则概览：
 
 | 角色 | 应用能力 | 可检索文档级别 | MCP |
 |---|---|---|---|
-| employee | knowledge_search、calculate、get_current_time、calculate_travel_budget | public、employee | `get_company_info` |
-| finance | employee 能力及 data_analysis | public、employee、finance | `get_company_info` |
-| admin | finance 级应用能力 | public、employee、finance、admin | `get_company_info` |
+| employee | knowledge_search、calculate、get_current_time、calculate_travel_budget | public、employee | `search_company_knowledge`、`get_company_info`（仅 public 文档） |
+| finance | employee 能力及 data_analysis（描述性统计） | public、employee、finance | 同 employee |
+| admin | finance 级应用能力 | public、employee、finance、admin | employee 全部 + `get_knowledge_base_stats` |
 
 差旅工具限制为 employee、finance、admin 角色可用，但它只使用本地写定的模拟政策金额；当前没有真实报销系统集成。
 
@@ -97,7 +97,7 @@ AgentLoop 默认最多 5 次模型循环；存在计划时循环上限会按计�
 
 权限在召回阶段执行，重排只处理已经过权限筛选的候选。提示词边界是降低提示注入风险的模型侧措施，不构成安全沙箱，也不证明攻击场景下绝无越权。输出守卫是尽力而为的日志监测：检测部分疑似密钥或注入文本模式，不拦截、不改写回答。
 
-`evals/rag_cases.jsonl` 给出查询、角色、相关标题和禁止标题；评价代码实现 hit rate、recall@k、MRR、no-result rate 与 permission leak 计数。它评价检索结果与标题标签，不评价生成答案真实性或引用忠实度。数据集规模较小，需扩充后才能作为有代表性的质量结论。
+`evals/rag_cases.jsonl` 给出查询、角色、相关标题和禁止标题；评价代码实现 hit rate、recall@k、MRR、no-result rate 与 permission leak 计数。它评价检索结果与标题标签，不评价生成答案真实性或引用忠实度。评测集为 23 篇语料（四级权限分布）+ 49 条用例（44 条计分 + 5 条 forbidden-only 越权用例），规模仍小，结果只作回归基线，不作生产质量结论。
 
 ## Memory 与用户数据范围
 
@@ -227,7 +227,10 @@ python evals/run_rag_eval.py
 python evals/run_agent_loop_eval.py
 ```
 
-该 AgentLoop 脚本默认离线；真实模型请求只在显式传入 `--live` 且提供相应环境变量时启用。Live 评测会发起外部网络 API 请求并可能产生费用，运行前应检查案例、预算和输出选项。此前 F2 验收记录中，AgentLoop Fake 评测的 12 个场景全部通过（12/12），Fake Client 共记录 29 次模型调用尝试，工具实际执行 11 次；这些是预设响应下的流程指标，不是自然语言理解成功率。Fake Client 的 usage 也不等于真实 API token 用量或费用。差旅工具契约评测共 20 案，18 passed、2 failed；已知失败 `correct_city`、`correct_days` 保持失败，runner 预期退出码为 1。这是工具契约检查，不是自然语言模型评测。本 README 修订过程中没有运行 pytest、RAG 评测或真实模型评测，因此不报告本轮新跑出的结果。仓库中的测试文件是覆盖意图，不等同于测试通过记录；CI 配置声明了 pytest 和 RAG 评测步骤，也不代表本次提交已经通过 CI。
+该 AgentLoop 脚本默认离线；真实模型请求只在显式传入 `--live` 且提供相应环境变量时启用。Live 评测会发起外部网络 API 请求并可能产生费用，运行前应检查案例、预算和输出选项。此前 F2 验收记录中，AgentLoop Fake 评测的 12 个场景全部通过（12/12），Fake Client 共记录 29 次模型调用尝试，工具实际执行 11 次；这些是预设响应下的流程指标，不是自然语言理解成功率。Fake Client 的 usage 也不等于真实 API token 用量或费用。差旅工具契约评测共 20 案，18 passed、2 failed；已知失败 `correct_city`、`correct_days` 保持失败，runner 预期退出码为 1。这是工具契约检查，不是自然语言模型评测。2026-12-26 实跑留档（Python 3.12 本地环境，命令与原始输出见 `evals/results/`）：
+
+- `pytest -q`：**639 passed**（`--collect-only` 同为 639，含 parametrize 展开）。
+- `python evals/run_rag_eval.py`（23 篇语料、49 条用例，其中 44 条计分、5 条 forbidden-only；Chroma 默认 embedding + 启发式重排）：**Recall@3 = 0.8977，MRR = 0.9091，hit_rate = 0.9091，permission_leaks = 0**。4 条未命中与 1 条多相关文档只召回其一的明细在结果 JSON 中，未做针对性调参美化。
 
 `evals/run_agent_eval.py` 中的 `correct_city` 和 `correct_days` 是当前尚未实现的更正场景；案例标记为 `not_implemented`，但 runner 仍将它们计为失败，并会因此返回非零退出码。判读该评测时，应把常规工具契约验收与这两项已知功能缺口区分开；它们不是通过的功能验收，不能通过降低断言或伪造通过来消除红项。该 runner 根据案例 ID 选择固定参数，不解析自然语言，因此结果不代表自然语言理解能力。
 
@@ -245,6 +248,6 @@ python evals/run_agent_loop_eval.py
 ## 后续计划
 
 1. 对用户级与会话级 Memory 边界作产品决定；如支持多会话，增加 conversation ID 和隔离测试。
-2. 扩充标注语料和 RAG 查询集，单独评估生成答案与引用质量。
+2. 继续扩充标注语料和 RAG 查询集（当前 23 篇 / 49 问），单独评估生成答案与引用质量；embedding 由 Chroma 默认模型换成中文模型（如 bge/m3e）并做对比评测。
 3. 在受控预算和脱敏条件下补充真实模型评测；清楚区分在线模型结果与 Fake Client 离线结果。
 4. 按需完善 MCP 多 server、幂等工具、副作用控制和部署验证。
